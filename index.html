@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لابيو -لا تمنعهم من الشاشة.. اجعل الشاشة تعلمهم!</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            labeo: {
+              blue: '#4F46E5',
+              purple: '#7C3AED',
+              orange: '#F59E0B',
+              light: '#F3F4F6',
+            }
+          },
+          animation: {
+            'fadeIn': 'fadeIn 0.5s ease-out',
+            'slideInRight': 'slideInRight 0.8s ease-out',
+            'slideInLeft': 'slideInLeft 0.8s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideInRight: {
+              '0%': { transform: 'translateX(50px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            slideInLeft: {
+              '0%': { transform: 'translateX(-50px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #f59e0b 100%);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding-bottom: 1.5rem;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center">
+        <div class="flex items-center">
+          <a href="#"
+            class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-labeo-blue to-labeo-purple">
+            لابيو
+          </a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-reverse space-x-8">
+          <a href="#features" class="text-gray-600 hover:text-labeo-purple transition-colors font-medium">المميزات</a>
+          <a href="#how-it-works" class="text-gray-600 hover:text-labeo-purple transition-colors font-medium">كيف
+            يعمل؟</a>
+          <a href="#screenshots" class="text-gray-600 hover:text-labeo-purple transition-colors font-medium">معرض
+            الصور</a>
+          <a href="#testimonials" class="text-gray-600 hover:text-labeo-purple transition-colors font-medium">آراء
+            الآباء</a>
+          <button
+            class="bg-labeo-purple text-white px-6 py-2.5 rounded-full font-bold hover:shadow-lg hover:shadow-purple-200 transition-all">
+            تحميل التطبيق
+          </button>
+        </div>
+
+        <div class="md:hidden">
+          <button id="mobile-menu-button" class="text-gray-600 p-2">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 animate-fadeIn">
+      <div class="px-4 pt-2 pb-6 space-y-4">
+        <a href="#features" class="block text-gray-600 py-2 mobile-link">المميزات</a>
+        <a href="#how-it-works" class="block text-gray-600 py-2 mobile-link">كيف يعمل؟</a>
+        <a href="#screenshots" class="block text-gray-600 py-2 mobile-link">معرض الصور</a>
+        <a href="#testimonials" class="block text-gray-600 py-2 mobile-link">آراء الآباء</a>
+        <button class="w-full bg-labeo-purple text-white px-6 py-3 rounded-xl font-bold">
+          تحميل التطبيق
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <div
+      class="absolute top-0 left-0 w-96 h-96 bg-labeo-blue/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl">
+    </div>
+    <div
+      class="absolute bottom-0 right-0 w-96 h-96 bg-labeo-orange/10 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-right space-y-8 animate-slideInRight">
+          <h1 class="text-2xl md:text-3xl lg:text-4xl font-black leading-tight text-gray-900">
+            لا تمنعهم من الشاشة.. اجعل الشاشة تعلمهم ! <span class="text-labeo-purple">حوّل وقت شاشة طفلك إلى وقت للتعلم
+              والمرح!</span>
+          </h1>
+          <p class="text-xl text-gray-600 max-w-2xl lg:mr-0 mx-auto leading-relaxed">
+            تطبيق لابيو هو الحارس الذكي لطفلك. ندمج الأسئلة التعليمية مع الألعاب والفيديوهات، ليصبح وقت اللعب وقتاً
+            للمعرفة. تحكم
+            كامل، محتوى آمن، وراحة بال للوالدين.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#"
+              class="flex items-center justify-center gap-3 bg-black text-white px-8 py-4 rounded-2xl hover:scale-105 transition-transform">
+              <i class="fa-brands fa-apple text-2xl"></i>
+              <div class="text-right">
+                <p class="text-xs">حمل من</p>
+                <p class="text-lg font-bold">App Store</p>
+              </div>
+            </a>
+            <a href="#"
+              class="flex items-center justify-center gap-3 bg-gray-900 text-white px-8 py-4 rounded-2xl hover:scale-105 transition-transform">
+              <i class="fa-brands fa-google-play text-2xl"></i>
+              <div class="text-right">
+                <p class="text-xs">حمل من</p>
+                <p class="text-lg font-bold">Google Play</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center lg:justify-start gap-4">
+            <div class="flex -space-x-reverse space-x-2">
+              <img src="https://picsum.photos/seed/user10/100/100" alt="Parent"
+                class="w-10 h-10 rounded-full border-2 border-white ring-2 ring-purple-100" />
+              <img src="https://picsum.photos/seed/user11/100/100" alt="Parent"
+                class="w-10 h-10 rounded-full border-2 border-white ring-2 ring-purple-100" />
+              <img src="https://picsum.photos/seed/user12/100/100" alt="Parent"
+                class="w-10 h-10 rounded-full border-2 border-white ring-2 ring-purple-100" />
+              <img src="https://picsum.photos/seed/user13/100/100" alt="Parent"
+                class="w-10 h-10 rounded-full border-2 border-white ring-2 ring-purple-100" />
+            </div>
+            <p class="text-sm text-gray-500 font-medium">
+              انضم إلى أكثر من <span class="text-labeo-purple font-bold">10,000</span> أب وأم يثقون في لابيو
+            </p>
+          </div>
+        </div>
+
+        <div class="relative lg:h-[600px] flex justify-center items-center animate-slideInLeft">
+          <!-- تعديل: زيادة حجم الصورة قليلاً بزيادة max-w -->
+          <div class="relative z-10 w-full max-w-[340px]">
+            <img src="images/kids_home.png" alt="لابيو تطبيق تفاعلي تعليمي  "
+              class="w-full h-auto rounded-[2.5rem] shadow-2xl shadow-purple-500/20" />
+
+            <div class="absolute -top-6 -right-10 bg-white p-4 rounded-2xl shadow-xl animate-bounce duration-[3000ms]">
+              <i class="fa-solid fa-star text-yellow-400"></i>
+              <span class="mr-2 font-bold text-gray-800 text-sm whitespace-nowrap">+50 نقطة</span>
+            </div>
+            <div class="absolute -bottom-6 -left-10 bg-white p-4 rounded-2xl shadow-xl animate-bounce">
+              <i class="fa-solid fa-clock text-labeo-blue"></i>
+              <span class="mr-2 font-bold text-gray-800 text-sm whitespace-nowrap">وقت النوم!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid (10 Cards) -->
+  <section id="features" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900">لماذا يختار الآباء "لابيو"؟</h2>
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto">نحن نوفر لك الأدوات التي تجعل التكنولوجيا حليفاً لك في تربية
+          طفلك.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div
+          class="lg:col-span-2 group relative overflow-hidden bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-14 h-14 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-purple-200">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">أسئلة ذكاء اصطناعي</h3>
+            <p class="text-gray-600 leading-relaxed text-lg">التطبيق يطرح أسئلة تعليمية مخصصة لعمر طفلك اثناء المشاهدة
+              لتحفيز التفكير بشكل ذكي وتفاعلي.</p>
+          </div>
+          <div class="mt-4 rounded-2xl overflow-hidden h-48">
+            <img src="images/que_img.png"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="group relative overflow-hidden bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col">
+          <div
+            class="w-14 h-14 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-blue-200">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">مشغل فيديو آمن</h3>
+          <p class="text-gray-600 leading-relaxed text-lg">بيئة محكمة لمشاهدة الفيديوهات التعليمية بدون اعلانات
+            او ظهور المحتوى غير المناسب.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="group relative overflow-hidden bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col">
+          <div
+            class="w-14 h-14 bg-orange-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-orange-200">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">نظام المكافآت</h3>
+          <p class="text-gray-600 leading-relaxed text-lg">يحصل طفلك على نقاط وملصقات رقمية عند الإجابة الصحيحة لتحفيزه
+            على الاستمرار في التعلم.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div
+          class="lg:col-span-2 group relative overflow-hidden bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col justify-between">
+          <div>
+            <div
+              class="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-indigo-200">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">رقابة أبوية ذكية</h3>
+            <p class="text-gray-600 leading-relaxed text-lg">
+              تحكم كامل ب اضافة المحتوى المناسب وفقا للعمر والمستوى الدراسي ، مساعد تربوي لفحص ملائمة الفيدوهات لطفلك،
+              تحديد وقت
+              الشاشة، وتقارير أداء دورية . </p>
+          </div>
+          <div class="mt-4 rounded-2xl overflow-hidden h-48">
+            <img src="images/control_dashboardsss.png"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="group bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-red-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">تقارير ذكاء</h3>
+          <p class="text-gray-600 leading-relaxed">تحليل دقيق لنقاط قوة طفلك واقتراحات لتطوير المهارات التي يحتاج
+            لتحسينها.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="group bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-green-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">وقت النوم</h3>
+          <p class="text-gray-600 leading-relaxed">جدولة أوقات النوم ليغلق التطبيق تلقائياً ويشجع طفلك على الراحة في
+            الوقت المحدد.</p>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="group bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-yellow-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-ban"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">حجب التطبيقات</h3>
+          <p class="text-gray-600 leading-relaxed">اختر التطبيقات التي يمكن لطفلك الوصول إليها وامنع التطبيقات غير
+            المناسبة بضغطة واحدة.</p>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="group bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-pink-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">تخصص ملف لطفلك</h3>
+          <p class="text-gray-600 leading-relaxed">
+            إمكانية إنشاء ملف شخصي لطفلك مثل الجنس والعمر والمستوى التعليمي لتلائم الاسئلة فهمة وادراكة.
+          </p>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="group bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-cyan-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">ذوي الاحتياجات الخاصة (Accessibility)</h3>
+          <p class="text-gray-600 leading-relaxed">يمكنك تخصيص واجهة التطبيق بالكامل (الألوان، حجم الخط، التباين) لتناسب
+            القدرات البصرية والحسية لطفلك
+          </p>
+        </div>
+
+        <!-- Card 10 -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24 bg-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900">كيف تبدأ الرحلة؟</h2>
+        <div class="w-24 h-1.5 bg-labeo-purple mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-12 relative">
+        <div
+          class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 border-t-2 border-dashed border-purple-100 -translate-y-12">
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center text-center group">
+          <div
+            class="w-24 h-24 bg-white rounded-full shadow-xl flex items-center justify-center mb-8 border-4 border-labeo-purple group-hover:scale-110 transition-transform duration-500">
+            <i class="fa-solid fa-link text-3xl text-labeo-purple"></i>
+          </div>
+          <span
+            class="text-6xl font-black text-gray-100 absolute -top-10 left-1/2 -translate-x-1/2 select-none">01</span>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">اضف المحتوى </h3>
+          <p class="text-gray-600 leading-relaxed">استخدم ميزة فحص المحتوى لمعرفة نوع الفيديو والقيمة التي يقدمها
+            .</p>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center text-center group">
+          <div
+            class="w-24 h-24 bg-white rounded-full shadow-xl flex items-center justify-center mb-8 border-4 border-labeo-purple group-hover:scale-110 transition-transform duration-500">
+            <i class="fa-solid fa-sliders text-3xl text-labeo-purple"></i>
+          </div>
+          <span
+            class="text-6xl font-black text-gray-100 absolute -top-10 left-1/2 -translate-x-1/2 select-none">02</span>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">حدد القواعد</h3>
+          <p class="text-gray-600 leading-relaxed">اختر المواضيع التعليمية المناسبة لعمر طفلك، حدد وقت الشاشة اليومي،
+            واضبط مستويات الصعوبة.</p>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center text-center group">
+          <div
+            class="w-24 h-24 bg-white rounded-full shadow-xl flex items-center justify-center mb-8 border-4 border-labeo-purple group-hover:scale-110 transition-transform duration-500">
+            <i class="fa-solid fa-graduation-cap text-3xl text-labeo-purple"></i>
+          </div>
+          <span
+            class="text-6xl font-black text-gray-100 absolute -top-10 left-1/2 -translate-x-1/2 select-none">03</span>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">طفلك يتعلم</h3>
+          <p class="text-gray-600 leading-relaxed">استرخِ بينما يستمتع طفلك بالألعاب والفيديوهات التي تتخللها أسئلة تنمي
+            ذكاءه بذكاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots Gallery (Repeated 5 Times) -->
+  <div id="screenshots">
+    <div class="py-24 bg-labeo-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-black text-gray-900">نظرة داخل التطبيق</h2>
+          <p class="text-gray-600 mt-4">واجهات عصرية وبسيطة مصممة بعناية لتناسب عالم الطفل.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home1.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home2.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home3.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home4.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat 2 -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home5.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home6.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home7.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home8.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat 3 -->
+    <div class="py-24 bg-labeo-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home9.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home10.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/kids_home11.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard1.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat 4 -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard2.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard3.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard4.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard5.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat 5 -->
+    <div class="py-24 bg-labeo-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard6.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard7.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard8.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard9.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="py-24 bg-labeo-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard10.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard11.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard12.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard13.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="py-24 bg-labeo-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard14.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard15.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard16.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="group relative overflow-hidden rounded-[2rem] border-8 border-white shadow-lg aspect-[9/18]">
+            <img src="images/control_dashboard17.png"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900">ماذا يقول الآباء؟</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div
+          class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex text-orange-400 mb-4">
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+          </div>
+          <p class="text-gray-700 text-lg italic mb-8 leading-relaxed">"أفضل تطبيق جربته! ابني أصبح يحب حل مسائل
+            الرياضيات فقط لكي يستمر في مشاهدة فيديوهاته المفضلة."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user1/100/100"
+              class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
+            <div>
+              <h4 class="font-bold text-gray-900">سارة أحمد</h4>
+              <p class="text-sm text-gray-500">أم لطفلين</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex text-orange-400 mb-4">
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+          </div>
+          <p class="text-gray-700 text-lg italic mb-8 leading-relaxed">"
+            ما يميز 'لابيو' هو إمكانية الوصول (Accessibility)؛ استطعت تعديل الواجهة بالكامل لتصبح بسيطة ومناسبة لقدرات
+            ابني الحركية
+            والبصرية. هذه الميزة وحدها تجعل التطبيق يستحق التجربة.
+            "</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user2/100/100"
+              class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
+            <div>
+              <h4 class="font-bold text-gray-900">محمد خالد</h4>
+              <p class="text-sm text-gray-500">أب لثلاثة أطفال</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative">
+          <div class="flex text-orange-400 mb-4">
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+            <i class="fa-solid fa-star text-sm"></i>
+          </div>
+          <p class="text-gray-700 text-lg italic mb-8 leading-relaxed">"فكرة الأسئلة التعليمية التي تظهر فجأة رائعة
+            جداً، فهي تمنع التشتت وتزيد من التركيز بشكل يومي."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user3/100/100"
+              class="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
+            <div>
+              <h4 class="font-bold text-gray-900">نورة العلي</h4>
+              <p class="text-sm text-gray-500">معلمة وأم</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900">الأسئلة الشائعة</h2>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] p-8 shadow-sm">
+        <div class="faq-item group">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">هل التطبيق
+              مجاني؟</span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">نعم، يمكنك تحميل التطبيق وتجربة الميزات الأساسية مجاناً.
+              في الوقت الحالي</p>
+          </div>
+        </div>
+
+        <div class="faq-item group border-t border-gray-100">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">
+              كيف يعمل نظام "الأسئلة أثناء المشاهدة" في Labeo؟
+            </span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">
+              يقوم Labeo بدمج التعليم مع الترفيه بذكاء؛ حيث يظهر أسئلة تفاعلية قصيرة على فترات زمنية تحددها أنت (مثلاً
+              كل 10 دقائق)
+              أثناء مشاهدة طفلك للفيديوهات. لا يمكن للطفل إكمال الفيديو إلا بعد الإجابة، مما يحول وقت الشاشة السلبي إلى
+              وقت تعلم نشط.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item group border-t border-gray-100">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">
+              كيف يضمن التطبيق سلامة الفيديوهات التي يشاهدها طفلي؟
+            </span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">
+              تعتمد اضافة الفيديوهات عن طريق الوالدين وليس عن طريق خوارزميات كذلك يوفر Labeo مساعداً تربويأً يقوم بفلترة
+              المحتوى وفحص
+              ملاءمة الفيديوهات، ويعطيك الخيار في اضافة الفيديو او رفضة بعد فحصه مما يمنحك راحة البال بأن طفلك يشاهد
+              محتوى آمناً
+              ومناسباً لعمره.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item group border-t border-gray-100">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">
+              هل المحتوى التعليمي في التطبيق موثوق؟
+            </span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">
+              نعم، يتم توليد الأسئلة بطريقتين : ادخال يدوي عن طريق الوالدين لتقديم أقصى استفادة تعليمية و بتقنيات الذكاء
+              الاصطناعي،
+              وتغطي مجالات متعددة مثل: الحساب، اللغة، العلوم، والمنطق، وتتم مراجعتها لتكون آمنة ومفيدة والامر اختياري
+              لتحديد اي طريقة.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item group border-t border-gray-100">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">ما هي الأعمار
+              المناسبة للتطبيق؟</span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">التطبيق مصمم للأطفال من عمر 3 سنوات حتى 15 سنة، مع إمكانية
+              تخصيص صعوبة الأسئلة والمحتوى حسب الفئة العمرية المحددة لكل طفل.</p>
+          </div>
+        </div>
+        <div class="faq-item group border-t border-gray-100">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-right focus:outline-none group">
+            <span class="text-lg font-bold text-gray-800 group-hover:text-labeo-purple transition-colors">
+              هل تطبيق Labeo مناسب للأطفال من ذوي الاحتياجات الخاصة؟
+            </span>
+            <i class="faq-icon fa-solid fa-plus text-labeo-purple transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed text-lg">
+              نعم، نحن فخورون بأن Labeo يدعم ميزات "إمكانية الوصول" (Accessibility). يمكنك تخصيص واجهة التطبيق بالكامل
+              (الألوان، حجم
+              الخط، التباين) لتناسب القدرات البصرية والحسية لطفلك، مما يوفر له تجربة تعليمية مريحة ومستقلة.
+            </p>
+          </div>
+        </div>
+
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 md:col-span-1">
+          <h2 class="text-3xl font-black text-white mb-6">لابيو</h2>
+          <p class="text-gray-400 mb-8 leading-relaxed">
+            نحن نؤمن أن التكنولوجيا يجب أن تكون أداة للبناء وليس للإلهاء. هدفنا هو خلق جيل ذكي ومبدع يستغل وقته بأفضل
+            طريقة ممكنة.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">روابط سريعة</h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="hover:text-labeo-purple transition-colors">الرئيسية</a></li>
+            <li><a href="#features" class="hover:text-labeo-purple transition-colors">المميزات</a></li>
+            <li><a href="#how-it-works" class="hover:text-labeo-purple transition-colors">كيف يعمل</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">قانوني</h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="hover:text-labeo-purple transition-colors">سياسة الخصوصية</a></li>
+            <li><a href="#" class="hover:text-labeo-purple transition-colors">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">نشرتنا</h4>
+          <div class="flex">
+            <input type="email" placeholder="بريدك الإلكتروني"
+              class="bg-gray-800 border-0 rounded-r-xl px-4 py-3 focus:ring-2 focus:ring-labeo-purple w-full outline-none" />
+            <button class="bg-labeo-purple text-white px-6 py-3 rounded-l-xl font-bold">إرسال</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <p>© 2024 تطبيق لابيو. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = mobileBtn.querySelector('i');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('fa-xmark');
+        menuIcon.classList.add('fa-bars');
+      }
+    });
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
